@@ -17,7 +17,8 @@ export function Picture({ source, alt, sizes, priority = false, className }: Pic
   return (
     <picture className="contents">
       {Object.entries(source.sources).map(([format, srcSet]) => (
-        <source key={format} type={`image/${format}`} srcSet={srcSet} sizes={sizes} />
+        // Hidden, because a visible source would take a cell when the picture is inside a grid.
+        <source key={format} type={`image/${format}`} srcSet={srcSet} sizes={sizes} className="hidden" />
       ))}
       <img
         src={source.img.src}
