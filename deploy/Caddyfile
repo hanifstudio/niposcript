@@ -1,0 +1,37 @@
+# Serves the static build. SITE_ADDRESS is the domain, SITE_ROOT is the folder with the build.
+# Caddy gets and renews the HTTPS certificate for the domain by itself.
+
+{$SITE_ADDRESS} {
+	root {$SITE_ROOT}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), geolocation=(), microphone=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		# Each page carries its own script policy. Browsers accept this directive only as a header.
+		Content-Security-Policy "frame-ancestors 'none'"
+		-Server
+	}
+
+	# File names under /assets contain a content hash, so a changed file always has a new address.
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+	# Pages must show a new release immediately. "no-cache" stores the page but checks it on each visit.
+	@unhashed not path /assets/*
+	header @unhashed Cache-Control "no-cache"
+
+	file_server {
+		precompressed br gzip
+	}
+
+	handle_errors 404 {
+		rewrite /404.html
+		header Cache-Control "no-store"
+		file_server {
+			precompressed br gzip
+		}
+	}
+}

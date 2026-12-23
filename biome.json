@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!**/*.gen.ts"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  "javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "linter": {
+    "domains": { "react": "recommended", "project": "recommended", "playwright": "recommended" },
+    "rules": {
+      "preset": "recommended",
+      "suspicious": { "noImportCycles": "error", "noConsole": { "level": "error", "options": { "allow": ["error"] } } },
+      "style": { "useFilenamingConvention": { "level": "error", "options": { "filenameCases": ["kebab-case"] } } },
+      "nursery": { "useTailwindSortedClasses": { "level": "error", "fix": "safe" } }
+    }
+  },
+  "overrides": [
+    { "includes": ["src/routes/**"], "linter": { "rules": { "style": { "useFilenamingConvention": "off" } } } },
+    { "includes": ["tools/**"], "linter": { "rules": { "suspicious": { "noConsole": "off" } } } }
+  ]
+}

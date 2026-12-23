@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* Design values of the project. Each one becomes a class, for example `text-ink` and `bg-paper`. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #ffffff;
+  --color-ink: #18181b;
+  --color-muted: #52525b;
+  --color-focus: #1d4ed8;
+}
+
+@layer base {
+  body {
+    color: var(--color-ink);
+    background: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+}
