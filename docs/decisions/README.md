@@ -8,6 +8,7 @@
 | [0002: Static hosting with Caddy](0002-static-hosting.md) | Proposed |
 | [0003: Dependencies and tools](0003-dependencies.md)      | Accepted |
 | [0004: Zod for validation](0004-zod.md)                   | Accepted |
+| [0005: Documentation site](0005-documentation-site.md)    | Accepted |
 
 ## Template
 

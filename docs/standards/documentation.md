@@ -10,6 +10,8 @@ Write for a reader who is competent and new to the project. Every sentence must 
 - Say what to do, when to do it and what to avoid.
 - Write each fact in one place, and link to it from elsewhere.
 - Show an example when it is shorter than the explanation.
+- Use a diagram for a flow, a choice or a direction. Write it in [Mermaid](https://mermaid.js.org/), so people see a picture and agents read text. Never use an image file for a diagram.
+- Write every requirement as text too. A diagram helps the reader but adds no rule. Keep diagrams out of `AGENTS.md`.
 
 ## What goes where
 

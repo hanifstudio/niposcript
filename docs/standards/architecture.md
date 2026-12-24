@@ -10,7 +10,16 @@ features  one folder per business capability
 shared    code used by two or more features
 ```
 
-Dependencies point in one direction: routes → features → shared.
+Dependencies point in one direction. An arrow means "may import":
+
+```mermaid
+flowchart LR
+  routes --> orders["features/orders"]
+  routes --> products["features/products"]
+  routes --> shared
+  orders --> shared
+  products --> shared
+```
 
 - Features never import each other. When two features must work together, the route combines them and passes plain data.
 - Shared code never knows about a feature.

@@ -13,6 +13,18 @@ Choose the first option that meets the need:
 
 Each step costs more to maintain than the one before it.
 
+```mermaid
+flowchart TD
+  problem{"Does the problem exist now?"} -->|no| nothing["Do nothing"]
+  problem -->|yes| existing{"Does the platform or the project already solve it?"}
+  existing -->|yes| use["Use that"]
+  existing -->|no| small{"Can you write it safely in about a day?"}
+  small -->|yes| write["Write it"]
+  small -->|no| library{"Does a library meet every rule below?"}
+  library -->|yes| add["Add the dependency"]
+  library -->|no| service["Consider a service"]
+```
+
 ## Dependencies
 
 Add a dependency only when all of these are true:

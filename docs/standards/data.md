@@ -123,6 +123,16 @@ Choose for each page, not for the whole application. Pick the first option that 
 | 3. **Per request** (SSR)                                 | Content depends on the user or must be current                      | Account page, order status       |
 | 4. **In the browser** (CSR)                              | Private, highly interactive screens that search engines do not need | Editor, map, live dashboard      |
 
+```mermaid
+flowchart TD
+  private{"Private, highly interactive, and not needed by search engines?"} -->|yes| csr["In the browser (CSR)"]
+  private -->|no| same{"Same content for everyone, and may it be slightly old?"}
+  same -->|no| ssr["Per request (SSR)"]
+  same -->|yes| rebuild{"Can a build create every page, each time content changes?"}
+  rebuild -->|yes| ssg["Static (SSG)"]
+  rebuild -->|no| isr["Cached on the server (ISR)"]
+```
+
 If only a small part depends on the user, keep the page static or cached, and load that part in the browser. An example is the cart count on a product page.
 
 ## Caching
