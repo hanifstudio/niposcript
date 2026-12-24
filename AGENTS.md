@@ -49,16 +49,16 @@ State what you could not verify.
 
 ## Read before you work on
 
-| Task                                                                  | Document                                         |
-| --------------------------------------------------------------------- | ------------------------------------------------ |
-| Adding a dependency, abstraction or service                           | [Decisions](docs/standards/decisions.md)         |
-| Adding, changing or removing a feature                                | [Architecture](docs/standards/architecture.md)   |
-| Naming, types, validation, errors, comments                           | [Code](docs/standards/code.md)                   |
-| Databases, APIs, lists, rendering, caching, webhooks, jobs, real-time | [Data](docs/standards/data.md)                   |
-| Forms, login, secrets, permissions, headers                           | [Security](docs/standards/security.md)           |
-| Tests, interface states, performance, accessibility, Git, CI          | [Quality](docs/standards/quality.md)             |
-| Deployment, monitoring, scaling                                       | [Operations](docs/standards/operations.md)       |
-| Any document                                                          | [Documentation](docs/standards/documentation.md) |
-| Routes, server functions, prerendering                                | [TanStack Start](docs/stack/tanstack-start.md)   |
-| Text, brand rules, launch blockers                                    | [Project notes](docs/project/README.md)          |
-| Why something is the way it is                                        | [Decision records](docs/decisions/README.md)     |
+| Task                                                                         | Document                                         |
+| ---------------------------------------------------------------------------- | ------------------------------------------------ |
+| Adding a dependency, abstraction or service                                  | [Decisions](docs/standards/decisions.md)         |
+| Adding, changing or removing a feature                                       | [Architecture](docs/standards/architecture.md)   |
+| Naming, types, validation, errors, comments                                  | [Code](docs/standards/code.md)                   |
+| Databases, files, APIs, lists, rendering, caching, webhooks, jobs, real-time | [Data](docs/standards/data.md)                   |
+| Forms, login, secrets, permissions, headers                                  | [Security](docs/standards/security.md)           |
+| Tests, interface states, performance, accessibility, Git, CI                 | [Quality](docs/standards/quality.md)             |
+| Deployment, monitoring, scaling                                              | [Operations](docs/standards/operations.md)       |
+| Any document                                                                 | [Documentation](docs/standards/documentation.md) |
+| Routes, server functions, prerendering                                       | [TanStack Start](docs/stack/tanstack-start.md)   |
+| Text, brand rules, launch blockers                                           | [Project notes](docs/project/README.md)          |
+| Why something is the way it is                                               | [Decision records](docs/decisions/README.md)     |

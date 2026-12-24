@@ -15,7 +15,7 @@ Use [OWASP ASVS 5](https://asvs.owasp.org/) as the checklist for any system with
 - Use parameterized queries. Never build a query, shell command or file path from input.
 - Let the framework escape output. Treat every use of raw HTML as a security review item.
 - Allow redirects and server-side requests only to destinations on a list.
-- For uploads: limit the size, detect the type from the content, generate the file name, and serve them from a separate origin.
+- For uploads: limit the size, detect the type from the content, generate the file name, and serve them from a separate origin. [Data](data.md#files-and-uploads) explains how to store and process them.
 
 ## Login and sessions
 

@@ -44,7 +44,39 @@ Delete permanently by default. Hidden records complicate every query. Mark a rec
 - Exclude deleted records in one place, and make unique rules apply only to active records.
 - Remove marked records permanently after a fixed period, with a scheduled job.
 - Use a status, such as `cancelled`, for records that others still refer to, such as orders. That is not deletion.
-- Also remove copies: files, search indexes and caches.
+- Also remove the files that belong to the record, and copies in search indexes and caches.
+
+## Files and uploads
+
+Store files in object storage or a separate file directory, and store only the key, owner, size and type in the database. The [upload checks](security.md#input-and-output) always apply.
+
+| Situation                                                | Use                                                            |
+| -------------------------------------------------------- | -------------------------------------------------------------- |
+| Small files, such as a profile photo                     | One request through your server                                |
+| Larger files, or many uploads at the same time           | Upload from the browser directly to storage, with a signed URL |
+| About 100 MB or more, or users on unreliable connections | Upload in parts that can be retried and resumed one at a time  |
+
+The 100 MB limit is the [recommendation of Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html). For uploads in parts, use the storage provider's method or an existing protocol such as [tus](https://tus.io/protocols/resumable-upload). Do not design your own.
+
+**Direct uploads**
+
+- Check permission first. Then sign a URL for one generated key, valid for a few minutes.
+- The file never passes through your server, so check its real size and type in storage afterwards. Treat it as untrusted until then.
+- Allow only your own site in the CORS settings of the storage.
+
+**Processing**
+
+- Resize images, convert video and scan files in a [background job](#background-jobs). Show the user that the file is being processed.
+- Create the image sizes that the interface needs, in a modern format, and remove metadata such as the location. Keep the original only if you need to create other sizes later.
+- Shrink large photos in the browser before the upload when users are often on mobile networks. The server still checks and converts them.
+- Compress text formats, such as CSV, JSON and SVG. Do not compress JPEG, WebP, MP4, ZIP or most PDF files again. It costs time and saves almost nothing.
+- Limit the pixel size of images and the unpacked size of archives. A small file can become very large in memory.
+
+**Access and cleanup**
+
+- Keep storage private by default. For a private file, check permission on each request, then return a signed URL that expires within minutes. Anyone who has the URL can use it until then.
+- Give each new version of a file a new key, so caches never show the old one.
+- Delete unfinished parts and files that no record refers to after a fixed time, such as one day. Most storage providers can do this for unfinished parts.
 
 ## Lists and filters
 
