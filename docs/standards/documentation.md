@@ -37,5 +37,5 @@ An agent reads `AGENTS.md` in every session, so each line costs attention.
 ## Keep it correct
 
 - Change documentation in the same change as the behavior.
-- Tests check that links, file paths and commands in documents exist, and that the standards stay general.
+- Tests check that links, headings, file paths and commands in documents exist, and that the standards stay general.
 - If a document and the code disagree, find out which one is right. Then fix the other one.
