@@ -26,7 +26,7 @@ These documents and the two tests that enforce them are identical in every proje
 When a project teaches you a better general rule, change it in the template repository first. Then update each project:
 
 ```sh
-git fetch https://github.com/hanifstudio/groundwork.git main
+git fetch https://github.com/hanifstudio/niposcript.git main
 git restore --source=FETCH_HEAD --staged --worktree docs/standards tests/docs.test.ts tests/architecture.test.ts
 ```
 

@@ -1,5 +1,5 @@
 export const site = {
-  name: 'Groundwork',
+  name: 'Niposcript',
   /** Language of the interface text, as a BCP 47 tag. */
   language: 'en',
 } as const

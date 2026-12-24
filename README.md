@@ -1,4 +1,4 @@
-# Groundwork
+# Niposcript
 
 Template for web projects: engineering standards, agent instructions, automated checks and a small TanStack Start site.
 
@@ -17,7 +17,7 @@ You need the Node.js version in `.node-version`. Build settings are explained in
 1. Create the repository from this template:
 
    ```sh
-   gh repo create OWNER/NAME --private --template hanifstudio/groundwork --clone
+   gh repo create OWNER/NAME --private --template hanifstudio/niposcript --clone
    ```
 
 2. Set the name in `package.json`, and the name and language in `src/shared/config/site.ts`.
