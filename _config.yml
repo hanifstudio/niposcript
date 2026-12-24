@@ -1,0 +1,58 @@
+# Settings of the documentation website. .github/workflows/docs-site.yml builds it from the Markdown files.
+# Only the template repository publishes the site.
+title: Niposcript
+description: Engineering standards and template for web projects
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-include-cache
+  - jekyll-remote-theme
+
+# Each README becomes the start page of its folder.
+readme_index: { remove_originals: true }
+
+# Markdown files become pages. Everything else stays out of the site.
+exclude:
+  - CLAUDE.md
+  - "*.json"
+  - "*.ts"
+  - "*.yaml"
+  - deploy/
+  - dist/
+  - node_modules/
+  - public/
+  - src/
+  - tests/
+  - tools/
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+  - scope: { path: README.md }
+    values: { nav_order: 1 }
+  - scope: { path: AGENTS.md }
+    values: { nav_order: 2 }
+  - scope: { path: "docs/standards/[!R]*.md" }
+    values: { parent: Engineering standards }
+  - scope: { path: docs/standards/README.md }
+    values: { nav_order: 3 }
+  - scope: { path: docs/stack }
+    values: { nav_order: 4 }
+  - scope: { path: "docs/decisions/0*.md" }
+    values: { parent: Decision records }
+  - scope: { path: docs/decisions/README.md }
+    values: { nav_order: 5 }
+  - scope: { path: docs/project }
+    values: { nav_order: 6 }
+
+# The same diagrams also show on GitHub.
+mermaid: { version: "12.4.1" }
+
+# Links to report a problem or change a page.
+aux_links:
+  Report a problem: https://github.com/hanifstudio/niposcript/issues/new
+  Open problems: https://github.com/hanifstudio/niposcript/issues
+gh_edit_link: true
+gh_edit_link_text: Edit this page on GitHub
+gh_edit_repository: https://github.com/hanifstudio/niposcript
+gh_edit_branch: main
+gh_edit_view_mode: edit

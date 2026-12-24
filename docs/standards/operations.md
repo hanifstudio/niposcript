@@ -8,6 +8,16 @@
 - Check a health address after every deployment, and go back automatically if it fails.
 - Separate deployment from release: hide unfinished work behind a setting, and remove the setting afterwards.
 
+```mermaid
+flowchart LR
+  merge["Merge"] --> build["CI builds and tests once"]
+  build --> copy["Copy to a new release folder"]
+  copy --> switch["Switch in one step"]
+  switch --> health{"Healthy?"}
+  health -->|yes| done["Keep it, and keep the previous release"]
+  health -->|no| back["Go back to the previous release"]
+```
+
 ## Configuration
 
 - Values that differ between environments come from environment variables ([Twelve-Factor](https://12factor.net/config)). Everything else belongs in code.
