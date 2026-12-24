@@ -22,9 +22,18 @@ Write code that a new reader understands without asking. Clear code beats short 
 
 - Turn on the strictest compiler settings when the project starts. They are hard to add later.
 - Make invalid states impossible to express. Prefer `{ status: 'sent', sentAt }` or `{ status: 'draft' }` over optional fields that depend on each other.
-- Check data at the boundary (forms, requests, files, environment, external APIs), and convert it to a precise type. Trust that type inside.
 - Never silence the type checker with `any`, a cast or a non-null assertion. If a library forces it, isolate it in one function and explain why.
 - Derive types from one source, such as a schema, instead of writing the same shape twice.
+
+## Validation
+
+Check data where it enters the system: forms, requests, URLs, files, environment and external APIs. Convert it to a precise type there, and trust that type inside.
+
+- Describe each input with one schema. Use it in the browser for fast feedback and [on the server](security.md#input-and-output) for safety.
+- Accept only the fields in the schema. Otherwise a caller can set fields such as `role`.
+- Return all problems at once, each with its field.
+- Reject invalid input. The one exception is a filter or page number in the URL: use the default value, because an old link must not end in an error page.
+- A schema checks the form of the data. Rules that need other data, such as "this address is not taken", belong in the logic and in database constraints.
 
 ## Errors
 
