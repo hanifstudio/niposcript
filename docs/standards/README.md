@@ -1,6 +1,6 @@
 # Engineering standards
 
-These documents guide decisions in any software project. They name no product and no framework. A test checks the framework names.
+These documents guide decisions in any software project. They require no product and no framework. Products appear only as examples or sources, and a test checks that no framework is named.
 
 | Document                          | Answers                                              |
 | --------------------------------- | ---------------------------------------------------- |

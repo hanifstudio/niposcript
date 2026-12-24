@@ -48,7 +48,7 @@ Delete permanently by default. Hidden records complicate every query. Mark a rec
 
 ## Files and uploads
 
-Store files in object storage or a separate file directory, and store only the key, owner, size and type in the database. The [upload checks](security.md#input-and-output) always apply.
+Store files in object storage, not on the disk of the [application server](operations.md#growth-path). Store only the key, owner, size and type in the database. The [upload checks](security.md#input-and-output) always apply.
 
 | Situation                                                | Use                                                            |
 | -------------------------------------------------------- | -------------------------------------------------------------- |

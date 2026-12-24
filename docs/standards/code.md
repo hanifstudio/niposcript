@@ -32,7 +32,7 @@ Check data where it enters the system: forms, requests, URLs, files, environment
 - Describe each input with one schema. Use it in the browser for fast feedback and [on the server](security.md#input-and-output) for safety.
 - Accept only the fields in the schema. Otherwise a caller can set fields such as `role`.
 - Return all problems at once, each with its field.
-- If a filter or page number in the URL is invalid, use the default value. An old link must not end in an error page.
+- Reject invalid input. The one exception is a filter or page number in the URL: use the default value, because an old link must not end in an error page.
 - A schema checks the form of the data. Rules that need other data, such as "this address is not taken", belong in the logic and in database constraints.
 
 ## Errors
