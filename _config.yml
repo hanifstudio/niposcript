@@ -2,6 +2,8 @@
 # Only the template repository publishes the site.
 title: Niposcript
 description: Engineering standards and template for web projects
+url: https://hanifstudio.github.io
+baseurl: /niposcript
 remote_theme: just-the-docs/just-the-docs@v0.12.0
 plugins:
   - jekyll-include-cache
