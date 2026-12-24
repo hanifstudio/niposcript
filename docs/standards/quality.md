@@ -28,6 +28,21 @@ Test behavior that would hurt someone if it broke. Coverage percentage is not a 
 
 Do not test the framework, constant text or styling details.
 
+## Interface states
+
+Every part of the interface that loads or sends data has four states besides the normal one. Build and check all of them. How they look is a design decision for each project.
+
+| State       | The user must be able to                                                                                   |
+| ----------- | ---------------------------------------------------------------------------------------------------------- |
+| **Loading** | See that something happens, without content moving afterwards. A second click does not submit again        |
+| **Empty**   | Tell "nothing exists yet" from "no match for this filter", and find the next step: create or clear filters |
+| **Error**   | Read what failed, try again, and keep everything they typed. Other parts of the page still work            |
+| **Success** | See that the action worked, and what changed                                                               |
+
+- Show an error next to the field or the part that failed.
+- Announce changes to screen readers with a [status message](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
+- Show success only after the server confirms it. If you update the screen earlier, undo that when the request fails.
+
 ## Performance
 
 Set budgets when the project starts, and let CI fail when they are exceeded.
@@ -66,6 +81,15 @@ The minimum is WCAG 2.2 level AA. Automated tools find only part of the problems
 - Unknown addresses return status 404, and moved pages return 301.
 - Keep pages out of search results with `noindex`. Do not block them in `robots.txt`, because the crawler [must read the page](https://developers.google.com/search/docs/crawling-indexing/block-indexing) to see the instruction.
 - Write for the visitor. Lists of keywords or cities [count as spam](https://developers.google.com/search/docs/essentials/spam-policies).
+
+## Branches, commits and merges
+
+- Create a branch from the latest main branch for each change. Merge it within days, because long branches cause conflicts.
+- One commit contains one complete step. Its message says what changes, and why if that is not obvious.
+- Merge through a pull request, after CI passes and someone has reviewed it. If you work alone, read the full diff yourself.
+- The pull request says what changes, why, and how you checked it. Add screenshots for visual changes.
+- Never rewrite the history of the main branch or of a branch that others use.
+- Delete the branch after the merge.
 
 ## Review
 
