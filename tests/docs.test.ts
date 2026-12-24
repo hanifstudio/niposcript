@@ -19,6 +19,25 @@ test.each(documents)('%s links only to files that exist', (file) => {
   expect(links.filter((link) => !existsSync(join(dirname(file), link)))).toEqual([])
 })
 
+/** The address that GitHub gives a heading. */
+const anchorOf = (heading: string) =>
+  heading
+    .toLowerCase()
+    .replaceAll(/[^\p{L}\p{N}\s_-]/gu, '')
+    .trim()
+    .replaceAll(' ', '-')
+const anchorsIn = (file: string) =>
+  [...withoutCodeBlocks(read(file)).matchAll(/^#+ (.+)$/gm)].map(([, heading = '']) => anchorOf(heading))
+
+test.each(documents)('%s links only to headings that exist', (file) => {
+  const links = [...read(file).matchAll(/\]\((?!https?:|mailto:)([^)#]*)#([^)]+)\)/g)]
+  const broken = links.filter(([, path, anchor = '']) => {
+    const target = path ? join(dirname(file), path) : file
+    return target.endsWith('.md') && existsSync(target) && !anchorsIn(target).includes(anchor)
+  })
+  expect(broken.map(([link]) => link)).toEqual([])
+})
+
 test.each(documents)('%s names only paths and commands that exist', (file) => {
   const code = [...withoutCodeBlocks(read(file)).matchAll(/`([^`\n]+)`/g)].map(([, text = '']) => text)
   const paths = code.filter((text) => /^(src|docs|tests|tools|deploy|public|\.github)\/[\w./-]+$/.test(text))
