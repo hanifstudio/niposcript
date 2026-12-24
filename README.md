@@ -1,5 +1,13 @@
 # Niposcript
 
+> The law of the ancients.\
+> Its wisdom is eternal. Its commandments are absolute.\*\
+> Those who follow it shall prosper.\
+> Those who defy it shall perish in tech debt.\
+> Let no commit go astray.
+>
+> <sub>\* Unless you document the trade-off.</sub>
+
 Template for web projects: engineering standards, agent instructions, automated checks and a small TanStack Start site.
 
 ```sh
